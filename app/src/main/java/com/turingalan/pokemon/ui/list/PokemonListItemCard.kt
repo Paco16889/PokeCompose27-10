@@ -1,5 +1,7 @@
 package com.turingalan.pokemon.ui.list
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -9,42 +11,33 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 
 
 @Composable
 fun PokemonListItemCard(
+    id: Long,
     name: String,
-    spriteId: Int
+    spriteId: Int,
+    onPokemonClick: (Long) -> Unit
 ){
     Card (
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp)
+            .clickable { onPokemonClick(id)}
     ) {
         Row (
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(8.dp)
 
         ) {
-            AsyncImage(
-                model = TODO(),
-                contentDescription = TODO(),
-                imageLoader = TODO(),
-                modifier = TODO(),
-                placeholder = TODO(),
-                error = TODO(),
-                fallback = TODO(),
-                onLoading = TODO(),
-                onSuccess = TODO(),
-                onError = TODO(),
-                alignment = TODO(),
-                contentScale = TODO(),
-                alpha = TODO(),
-                colorFilter = TODO(),
-                filterQuality = TODO(),
-                clipToBounds = TODO()
+            Image(
+                painter = painterResource(id = spriteId),
+                contentDescription = name,
+                modifier = Modifier.padding(end = 16.dp),
             )
             Text(
                 text = name,
